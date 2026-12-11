@@ -27,17 +27,27 @@ if (canvas && typeof Chart !== 'undefined') new Chart(canvas, {
 // Show / hide password.
 const togglePassword = document.getElementById('togglePassword');
 const passwordInput = document.getElementById('password');
-if (togglePassword && passwordInput) togglePassword.addEventListener('click', function() {
-  const show = passwordInput.type === 'password';
-  passwordInput.type = show ? 'text' : 'password';
-  togglePassword.setAttribute('aria-pressed', show);
-  togglePassword.setAttribute('aria-label', show ? 'Hide password' : 'Show password');
-  togglePassword.title = show ? 'Hide password' : 'Show password';
-  document.getElementById('eyeIcon').innerHTML = show
-    ? '<path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/><line x1="3" y1="3" x2="21" y2="21"/>'
-    : '<path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/>';
-  passwordInput.focus();
+
+//Default icon : eye with slash
+document.getElementById('eyeIcon').innerHTML =
+'<path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/><line x1="3" y1="3" x2="21" y2="21"/>';
+
+if (togglePassword && passwordInput) {
+togglePassword.addEventListener('click', function() {
+const show = passwordInput.type === 'password';
+
+passwordInput.type = show ? 'text' : 'password';
+togglePassword.setAttribute('aria-pressed', show);
+togglePassword.setAttribute('aria-label', show ? 'Hide password' : 'Show password');
+togglePassword.title = show ? 'Hide password' : 'Show password';
+
+document.getElementById('eyeIcon').innerHTML = show
+? '<path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/>'
+: '<path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/><line x1="3" y1="3" x2="21" y2="21"/>';
+
+passwordInput.focus();
 });
+}
 
 // Placeholder if a product picture is missing.
 const placeholder = 'data:image/svg+xml;utf8,' + encodeURIComponent(
